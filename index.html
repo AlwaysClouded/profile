@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0506">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Chrima Tree — a grunge red, white and black personal profile.">
+<meta name="description" content="Clouded — a grunge red, white and black personal profile.">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Chrima Tree · Profile">
+<meta property="og:title" content="Clouded · Profile">
 <meta property="og:description" content="A grunge red, white and black personal profile.">
 <meta property="og:image" content="assets/cover.svg">
 <meta name="twitter:card" content="summary_large_image">
-<title>Chrima Tree · Profile</title>
+<title>Clouded · Profile</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -22,6 +22,7 @@
 <div class="vignette" aria-hidden="true"></div>
 <div class="scan" aria-hidden="true"></div>
 <div class="sweep" aria-hidden="true"></div>
+<div class="glitch-overlay" id="glitchOverlay" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 <div class="stars" aria-hidden="true">
   <i class="star"></i><i class="star"></i><i class="star"></i>
@@ -45,12 +46,12 @@
     <header class="top">
       <div class="avatar-wrap">
         <span class="avatar-tape" aria-hidden="true"></span>
-        <div class="avatar" id="avatar">CT</div>
+        <div class="avatar" id="avatar">CL</div>
         <span class="dot" id="statusDot" data-status="offline" title="offline"></span>
       </div>
       <div class="identity">
         <div class="id-topline"><span>FILE // 2009-26</span><span class="id-live">● signal</span></div>
-        <h1 id="displayName" class="glitch" data-text="Chrima Tree">Clouded/h1>
+        <h1 id="displayName" class="glitch" data-text="Clouded">Clouded</h1>
         <div class="handle" id="handle">@alwaysclouded</div>
       </div>
       <div class="status" id="statusPill" data-status="offline">Connecting</div>
@@ -61,9 +62,8 @@
     <section class="intro reveal">
       <div class="intro-main">
         <div class="eyebrow">01 / About me</div>
-        <p class="bio">Hey! I'm a young developer and the founder of **Silver Dynamic Studios (SDS)**. I'm passionate about technology, programming, and creating projects that bring ideas to life. I enjoy working on websites, Android applications, and experimental game development, while constantly learning new skills and exploring new possibilities.
-
-Outside of development, I'm interested in gaming, music, motorcycles, and creative projects. I value independence, creativity, and building something meaningful. My ultimate goal is to turn my ideas into something bigger and create a name that people recognize./p>
+        <p class="bio">Hey! I'm a young developer and the founder of <strong>Silver Dynamic Studios (SDS)</strong>. I'm passionate about technology, programming, and creating projects that bring ideas to life. I enjoy working on websites, Android applications, and experimental game development, while constantly learning new skills and exploring new possibilities.</p>
+        <p class="bio">Outside of development, I'm interested in gaming, music, motorcycles, and creative projects. I value independence, creativity, and building something meaningful. My ultimate goal is to turn my ideas into something bigger and create a name that people recognize.</p>
         <div class="redact-row" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="intro-tags">
           <span class="tag">Young Developer</span><span class="tag">Sponsor</span><span class="tag">SDS</span>
@@ -71,7 +71,7 @@ Outside of development, I'm interested in gaming, music, motorcycles, and creati
       </div>
       <figure class="polaroid">
         <span class="tape tape-c" aria-hidden="true"></span>
-        <img src="assets/portrait.svg" loading="lazy" decoding="async" alt="Grunge portrait of the profile owner">
+        <img src="assets/anime-1.svg" loading="lazy" decoding="async" alt="Grunge anime ink portrait of the profile owner">
         <figcaption>SUBJECT 01 · 2009</figcaption>
       </figure>
     </section>
@@ -79,7 +79,7 @@ Outside of development, I'm interested in gaming, music, motorcycles, and creati
     <aside class="side-note reveal">
       <div class="eyebrow">Currently</div>
       <strong id="customStatus">Making things happen.</strong>
-      <span id="platforms">Creator ·  · Always building something new.</span>
+      <span id="platforms">Creator · Always building something new.</span>
     </aside>
 
     <section class="section reveal">
@@ -109,10 +109,10 @@ Outside of development, I'm interested in gaming, music, motorcycles, and creati
           </div>
         </article>
         <article class="tile">
-          <div class="tile-art"><img class="tile-img" loading="lazy" decoding="async" src="assets/tile-else.svg" alt="Grunge collage: MORE"></div>
+          <div class="tile-art"><img class="tile-img" loading="lazy" decoding="async" src="assets/tile-anime.svg" alt="Grunge anime ink collage: INK"></div>
           <div class="tile-body">
             <div class="symbol">✧</div>
-            <b>Everything else</b>
+            <b>Anime &amp; art</b>
             <small>Anime, music, and drawing.</small>
           </div>
         </article>
@@ -127,20 +127,30 @@ Outside of development, I'm interested in gaming, music, motorcycles, and creati
           <figcaption><span>No signal</span><b>01</b></figcaption>
           <span class="shot-zoom" aria-hidden="true">⤢</span>
         </figure>
-        <figure class="shot" data-full="assets/gallery-2.svg" data-caption="TORN PAPER · 02" tabindex="0" role="button" aria-label="Open TORN PAPER image">
+        <figure class="shot" data-full="assets/anime-2.svg" data-caption="EYE · 02" tabindex="0" role="button" aria-label="Open EYE image">
+          <img src="assets/anime-2.svg" loading="lazy" decoding="async" alt="Grunge anime eye collage">
+          <figcaption><span>Eye</span><b>02</b></figcaption>
+          <span class="shot-zoom" aria-hidden="true">⤢</span>
+        </figure>
+        <figure class="shot" data-full="assets/gallery-2.svg" data-caption="TORN PAPER · 03" tabindex="0" role="button" aria-label="Open TORN PAPER image">
           <img src="assets/gallery-2.svg" loading="lazy" decoding="async" alt="Grunge torn paper collage">
-          <figcaption><span>Torn paper</span><b>02</b></figcaption>
+          <figcaption><span>Torn paper</span><b>03</b></figcaption>
           <span class="shot-zoom" aria-hidden="true">⤢</span>
         </figure>
-        <figure class="shot" data-full="assets/gallery-3.svg" data-caption="TARGET · 03" tabindex="0" role="button" aria-label="Open TARGET image">
+        <figure class="shot" data-full="assets/gallery-3.svg" data-caption="TARGET · 04" tabindex="0" role="button" aria-label="Open TARGET image">
           <img src="assets/gallery-3.svg" loading="lazy" decoding="async" alt="Grunge target collage">
-          <figcaption><span>Target</span><b>03</b></figcaption>
+          <figcaption><span>Target</span><b>04</b></figcaption>
           <span class="shot-zoom" aria-hidden="true">⤢</span>
         </figure>
-        <figure class="shot" data-full="assets/gallery-4.svg" data-caption="GLITCH · 04" tabindex="0" role="button" aria-label="Open GLITCH image">
-          <img src="assets/gallery-4.svg" loading="lazy" decoding="async" alt="Grunge glitch collage">
-          <figcaption><span>Glitch</span><b>04</b></figcaption>
+        <figure class="shot" data-full="assets/static.svg" data-caption="STATIC · 05" tabindex="0" role="button" aria-label="Open STATIC image">
+          <img src="assets/static.svg" loading="lazy" decoding="async" alt="Grunge static and glitch collage">
+          <figcaption><span>Static</span><b>05</b></figcaption>
           <span class="shot-zoom" aria-hidden="true">⤢</span>
+        </figure>
+        <figure class="shot shot-sds" id="sdsShot" data-sds tabindex="0" role="button" aria-label="Open the SDS Founder profile">
+          <img src="assets/sds-founder.svg" loading="lazy" decoding="async" alt="Grunge anime portrait of the SDS Founder">
+          <span class="shot-zoom" aria-hidden="true">→</span>
+          <span class="shot-badge" aria-hidden="true">SDS // ENTER</span>
         </figure>
       </div>
     </section>
@@ -160,6 +170,51 @@ Outside of development, I'm interested in gaming, music, motorcycles, and creati
     </footer>
   </article>
 </main>
+
+<section class="sds-view" id="sdsView" hidden aria-hidden="true">
+  <div class="sds-noise" aria-hidden="true"></div>
+  <div class="sds-inner">
+    <header class="sds-bar">
+      <button class="sds-back" id="sdsBack" type="button"><span aria-hidden="true">←</span> Return to Clouded</button>
+      <span class="sds-badge">SDS // FOUNDER FILE</span>
+    </header>
+
+    <div class="sds-hero">
+      <figure class="sds-art">
+        <span class="sds-art-tape" aria-hidden="true"></span>
+        <img src="assets/sds-hero.svg" alt="Grunge anime portrait of the SDS Founder">
+      </figure>
+      <div class="sds-copy">
+        <div class="sds-eyebrow">Founder / SDS</div>
+        <h2 class="sds-name glitch" data-text="SDS FOUNDER">SDS FOUNDER</h2>
+        <div class="sds-handle">@sds.founder</div>
+        <p class="sds-bio">Founder of SDS. Building the signal, breaking the static. Anime, ink, and late-night code.</p>
+        <div class="sds-stats">
+          <div><b>20XX</b><span>Founded</span></div>
+          <div><b>01</b><span>Sector</span></div>
+          <div><b>Active</b><span>Status</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sds-grid">
+      <article class="sds-panel"><div class="sds-panel-tag">01 / Directive</div><p>Build things that shouldn't exist yet.</p></article>
+      <article class="sds-panel"><div class="sds-panel-tag">02 / Field notes</div><p>Ink on paper. Code on screen. No signal wasted.</p></article>
+      <article class="sds-panel"><div class="sds-panel-tag">03 / Signals</div><div class="sds-tags"><span>Anime</span><span>Ink</span><span>Code</span><span>Noise</span></div></article>
+    </div>
+
+    <nav class="sds-links">
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://discord.com/users/1360925264669966338" target="_blank" rel="noopener">Discord ↗</a>
+      <button class="sds-return" id="sdsBack2" type="button">← Return</button>
+    </nav>
+
+    <footer class="sds-foot">
+      <span>✦ SDS Founder / Confidential</span>
+      <span>No signal wasted · 20XX</span>
+    </footer>
+  </div>
+</section>
 
 <div class="lightbox" id="lightbox" hidden>
   <div class="lb-backdrop" data-close></div>

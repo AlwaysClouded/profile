@@ -30,6 +30,12 @@
     const ext = u.avatar.startsWith('a_') ? 'gif' : 'png';
     return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${ext}?size=256`;
   };
+  const artEl = (src, cls = 'p-art') => {
+    if (!src) return el('div', { class: cls });
+    const img = el('img', { class: cls, src, alt: '', referrerpolicy: 'no-referrer' });
+    img.onerror = () => img.replaceWith(el('div', { class: cls }));
+    return img;
+  };
 
   /* ---------- presence rendering ---------- */
   let spotifyTimer = null;
@@ -64,9 +70,7 @@
 
   function renderSpotify(sp) {
     clearInterval(spotifyTimer);
-    const art = sp.album_art_url
-      ? el('img', { class: 'p-art', src: sp.album_art_url, alt: '', referrerpolicy: 'no-referrer' })
-      : el('div', { class: 'p-art' });
+    const art = artEl(sp.album_art_url);
     const bar = el('i');
     const time = el('div', { class: 'p-sub' });
     const card = el('div', { class: 'p-card' }, [
@@ -112,7 +116,7 @@
     if (a.details) body.append(el('div', { class: 'p-sub', text: a.details }));
     if (a.state) body.append(el('div', { class: 'p-sub', text: a.state }));
     const kids = [];
-    if (imgSrc) kids.push(el('img', { class: 'p-art', src: imgSrc, alt: '', referrerpolicy: 'no-referrer' }));
+    if (imgSrc) kids.push(artEl(imgSrc));
     kids.push(body);
     return el('div', { class: 'p-card' }, kids);
   }
@@ -220,24 +224,46 @@
     loop();
   }
 
-  // Glitch the name + screen flicker at random intervals
+  // Glitch the name(s) + screen flicker at random intervals
   function initGlitch() {
     if (reduceMotion) return;
-    const h = $('displayName');
-    const hit = () => {
+    const names = Array.from(document.querySelectorAll('.glitch'));
+    const hit = (h) => {
+      if (!h) return;
       h.classList.add('hit');
       setTimeout(() => h.classList.remove('hit'), 360);
     };
-    h.addEventListener('mouseenter', hit);
+    names.forEach((h) => h.addEventListener('mouseenter', () => hit(h)));
     const schedule = () => {
       setTimeout(() => {
-        hit();
+        hit(names[Math.floor(Math.random() * names.length)]);
         if (Math.random() > 0.55) {
           document.body.classList.add('flicker');
           setTimeout(() => document.body.classList.remove('flicker'), 200);
         }
         schedule();
       }, 3500 + Math.random() * 6500);
+    };
+    schedule();
+  }
+
+  // Page-wide glitch bursts
+  let glitchTimer = null;
+  function triggerGlitch(duration = 520) {
+    document.body.classList.remove('page-glitch');
+    void document.body.offsetWidth;
+    document.body.classList.add('page-glitch');
+    clearTimeout(glitchTimer);
+    glitchTimer = setTimeout(() => document.body.classList.remove('page-glitch'), duration);
+  }
+
+  function initPageGlitch() {
+    if (reduceMotion) return;
+    const schedule = () => {
+      setTimeout(() => {
+        triggerGlitch(520);
+        schedule();
+      }, 7000 + Math.random() * 9000);
     };
     schedule();
   }
@@ -329,7 +355,7 @@
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     };
 
-    document.querySelectorAll('.shot').forEach((shot) => {
+    document.querySelectorAll('.shot:not(.shot-sds)').forEach((shot) => {
       shot.addEventListener('click', () => open(shot));
       shot.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(shot); }
@@ -340,15 +366,75 @@
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) close(); });
   }
 
+  // SDS Founder profile transform
+  function initSDS() {
+    const sds = $('sdsView');
+    const shot = $('sdsShot');
+    const wrap = document.querySelector('.wrap');
+    const back = $('sdsBack');
+    const back2 = $('sdsBack2');
+    if (!sds || !shot || !wrap) return;
+    let open = false;
+    let lastFocus = null;
+    const delay = reduceMotion ? 0 : 300;
+
+    const showSDS = () => {
+      if (open) return;
+      open = true;
+      lastFocus = document.activeElement;
+      triggerGlitch(760);
+      wrap.classList.add('sds-out');
+      setTimeout(() => {
+        wrap.hidden = true;
+        wrap.classList.remove('sds-out');
+        sds.hidden = false;
+        sds.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('sds-active');
+        window.scrollTo(0, 0);
+        sds.classList.add('sds-in');
+        setTimeout(() => sds.classList.remove('sds-in'), 700);
+        document.title = 'SDS Founder · Profile';
+        if (back) back.focus();
+      }, delay);
+    };
+
+    const hideSDS = () => {
+      if (!open) return;
+      open = false;
+      triggerGlitch(760);
+      sds.classList.add('sds-out');
+      setTimeout(() => {
+        sds.hidden = true;
+        sds.setAttribute('aria-hidden', 'true');
+        sds.classList.remove('sds-out');
+        document.body.classList.remove('sds-active');
+        wrap.hidden = false;
+        window.scrollTo(0, 0);
+        document.title = 'Clouded · Profile';
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }, delay);
+    };
+
+    shot.addEventListener('click', showSDS);
+    shot.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showSDS(); }
+    });
+    if (back) back.addEventListener('click', hideSDS);
+    if (back2) back2.addEventListener('click', hideSDS);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) hideSDS(); });
+  }
+
   /* ---------- boot ---------- */
   initGrain();
   initGlow();
   initGlitch();
+  initPageGlitch();
   initReveal();
   initParallax();
   initEmbers();
   initProgress();
   initLightbox();
+  initSDS();
   loadPresence();
   setInterval(loadPresence, POLL_MS);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadPresence(); });
