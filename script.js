@@ -410,7 +410,7 @@
         document.body.classList.remove('sds-active');
         wrap.hidden = false;
         window.scrollTo(0, 0);
-        document.title = 'Chrima Tree · Profile';
+        document.title = 'Clouded · Profile';
         if (lastFocus && lastFocus.focus) lastFocus.focus();
       }, delay);
     };
