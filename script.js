@@ -55,6 +55,7 @@
     h.textContent = name;
     h.dataset.text = name;
     $('handle').textContent = '@' + user.username;
+    ['sdsFounder', 'sdsFounder2', 'sdsFounder3'].forEach((id) => { if ($(id)) $(id).textContent = name; });
     document.title = `${name} · Profile`;
 
     const url = avatarUrl(user);
@@ -325,47 +326,6 @@
     update();
   }
 
-  // Gallery lightbox overlay
-  function initLightbox() {
-    const lb = $('lightbox');
-    const img = $('lbImg');
-    const cap = $('lbCap');
-    const closeBtn = $('lbClose');
-    if (!lb) return;
-    let lastFocus = null;
-    let hideTimer = null;
-
-    const open = (shot) => {
-      lastFocus = document.activeElement;
-      clearTimeout(hideTimer);
-      img.src = shot.dataset.full;
-      img.alt = shot.querySelector('img') ? shot.querySelector('img').alt : '';
-      cap.textContent = shot.dataset.caption || '';
-      lb.hidden = false;
-      document.body.classList.add('lb-lock');
-      requestAnimationFrame(() => lb.classList.add('open'));
-      closeBtn.focus();
-    };
-    const close = () => {
-      lb.classList.remove('open');
-      document.body.classList.remove('lb-lock');
-      const done = () => { lb.hidden = true; img.removeAttribute('src'); };
-      if (reduceMotion) done();
-      else hideTimer = setTimeout(done, 280);
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    };
-
-    document.querySelectorAll('.shot:not(.shot-sds)').forEach((shot) => {
-      shot.addEventListener('click', () => open(shot));
-      shot.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(shot); }
-      });
-    });
-    closeBtn.addEventListener('click', close);
-    lb.querySelector('[data-close]').addEventListener('click', close);
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) close(); });
-  }
-
   // SDS Founder profile transform
   function initSDS() {
     const sds = $('sdsView');
@@ -393,7 +353,7 @@
         window.scrollTo(0, 0);
         sds.classList.add('sds-in');
         setTimeout(() => sds.classList.remove('sds-in'), 700);
-        document.title = 'SDS Founder · Profile';
+        document.title = 'Silver Dynamic Studios';
         if (back) back.focus();
       }, delay);
     };
@@ -410,7 +370,7 @@
         document.body.classList.remove('sds-active');
         wrap.hidden = false;
         window.scrollTo(0, 0);
-        document.title = 'Clouded · Profile';
+        document.title = `${$('displayName').textContent} · Profile`;
         if (lastFocus && lastFocus.focus) lastFocus.focus();
       }, delay);
     };
@@ -433,7 +393,6 @@
   initParallax();
   initEmbers();
   initProgress();
-  initLightbox();
   initSDS();
   loadPresence();
   setInterval(loadPresence, POLL_MS);
