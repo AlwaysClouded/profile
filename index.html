@@ -3,69 +3,148 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090607">
+<meta name="theme-color" content="#0a0506">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Chrima Tree — a grunge red, white and black personal profile.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Chrima Tree · Profile">
+<meta property="og:description" content="A grunge red, white and black personal profile.">
+<meta property="og:image" content="assets/cover.svg">
+<meta name="twitter:card" content="summary_large_image">
 <title>Chrima Tree · Profile</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <canvas id="grain" aria-hidden="true"></canvas>
 <div class="glow" id="glow" aria-hidden="true"></div>
+<div class="embers" id="embers" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 <div class="scan" aria-hidden="true"></div>
-<div class="stars" aria-hidden="true"><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i></div>
+<div class="sweep" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="stars" aria-hidden="true">
+  <i class="star"></i><i class="star"></i><i class="star"></i>
+  <i class="star"></i><i class="star"></i><i class="star"></i>
+</div>
 
 <main class="wrap">
   <div class="cover">
+    <img class="cover-art" src="assets/cover.svg" alt="" aria-hidden="true">
     <div class="tape tape-a" aria-hidden="true"></div>
     <div class="tape tape-b" aria-hidden="true"></div>
+    <img class="cover-stamp" src="assets/stamp.svg" alt="" aria-hidden="true">
     <div class="cover-label">Independent profile · Est. 20XX</div>
+    <div class="cover-scan" aria-hidden="true"></div>
   </div>
 
   <article class="profile">
+    <span class="profile-edge" aria-hidden="true"></span>
+    <img class="profile-stamp" src="assets/stamp.svg" alt="" aria-hidden="true">
+
     <header class="top">
       <div class="avatar-wrap">
+        <span class="avatar-tape" aria-hidden="true"></span>
         <div class="avatar" id="avatar">CT</div>
         <span class="dot" id="statusDot" data-status="offline" title="offline"></span>
       </div>
       <div class="identity">
+        <div class="id-topline"><span>FILE // 20XX-04</span><span class="id-live">● signal</span></div>
         <h1 id="displayName" class="glitch" data-text="Chrima Tree">Chrima Tree</h1>
         <div class="handle" id="handle">@alwaystrey</div>
       </div>
       <div class="status" id="statusPill" data-status="offline">Connecting</div>
     </header>
 
-    <div class="rule"></div>
+    <div class="rule" aria-hidden="true"></div>
 
     <section class="intro reveal">
-      <div>
+      <div class="intro-main">
         <div class="eyebrow">01 / About me</div>
         <p class="bio">A short introduction goes here. Say what you're into, what you create, or whatever you want people to know. Keep it personal and make it yours.</p>
+        <div class="redact-row" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="intro-tags">
+          <span class="tag">Creative</span><span class="tag">Night owl</span><span class="tag">Off-grid</span>
+        </div>
       </div>
-      <aside class="side-note">
-        <div class="eyebrow">Currently</div>
-        <strong id="customStatus">Making things happen.</strong>
-        <span id="platforms">Creator · Explorer · Always building something new.</span>
-      </aside>
+      <figure class="polaroid">
+        <span class="tape tape-c" aria-hidden="true"></span>
+        <img src="assets/portrait.svg" loading="lazy" decoding="async" alt="Grunge portrait of the profile owner">
+        <figcaption>SUBJECT 01 · 20XX</figcaption>
+      </figure>
     </section>
 
+    <aside class="side-note reveal">
+      <div class="eyebrow">Currently</div>
+      <strong id="customStatus">Making things happen.</strong>
+      <span id="platforms">Creator · Explorer · Always building something new.</span>
+    </aside>
+
     <section class="section reveal">
-      <div class="section-head"><h2>02 / Live presence</h2></div>
+      <div class="section-head"><h2>02 / Live presence</h2><span class="section-tag">Live feed</span></div>
       <div class="presence" id="presence" aria-live="polite">
         <div class="p-empty">Tuning in to Discord…</div>
       </div>
     </section>
 
     <section class="section reveal">
-      <div class="section-head"><h2>03 / Interests</h2></div>
+      <div class="section-head"><h2>03 / Interests</h2><span class="section-tag">Signals</span></div>
       <div class="cards">
-        <div class="tile"><div class="symbol">✦</div><b>Creative work</b><small>Design, ideas, and making things.</small></div>
-        <div class="tile"><div class="symbol">★</div><b>Technology</b><small>Apps, games, and digital projects.</small></div>
-        <div class="tile"><div class="symbol">✧</div><b>Everything else</b><small>Add your own interests here.</small></div>
+        <article class="tile">
+          <div class="tile-art"><img class="tile-img" loading="lazy" decoding="async" src="assets/tile-creative.svg" alt="Grunge collage: MAKE"></div>
+          <div class="tile-body">
+            <div class="symbol">✦</div>
+            <b>Creative work</b>
+            <small>Design, ideas, and making things.</small>
+          </div>
+        </article>
+        <article class="tile">
+          <div class="tile-art"><img class="tile-img" loading="lazy" decoding="async" src="assets/tile-tech.svg" alt="Grunge collage: BUILD"></div>
+          <div class="tile-body">
+            <div class="symbol">★</div>
+            <b>Technology</b>
+            <small>Apps, games, and digital projects.</small>
+          </div>
+        </article>
+        <article class="tile">
+          <div class="tile-art"><img class="tile-img" loading="lazy" decoding="async" src="assets/tile-else.svg" alt="Grunge collage: MORE"></div>
+          <div class="tile-body">
+            <div class="symbol">✧</div>
+            <b>Everything else</b>
+            <small>Add your own interests here.</small>
+          </div>
+        </article>
       </div>
     </section>
 
     <section class="section reveal">
-      <div class="section-head"><h2>04 / Find me</h2></div>
+      <div class="section-head"><h2>04 / Archive</h2><span class="section-tag">Snapshots</span></div>
+      <div class="gallery">
+        <figure class="shot" data-full="assets/gallery-1.svg" data-caption="NO SIGNAL · 01" tabindex="0" role="button" aria-label="Open NO SIGNAL image">
+          <img src="assets/gallery-1.svg" loading="lazy" decoding="async" alt="Grunge star collage">
+          <figcaption><span>No signal</span><b>01</b></figcaption>
+          <span class="shot-zoom" aria-hidden="true">⤢</span>
+        </figure>
+        <figure class="shot" data-full="assets/gallery-2.svg" data-caption="TORN PAPER · 02" tabindex="0" role="button" aria-label="Open TORN PAPER image">
+          <img src="assets/gallery-2.svg" loading="lazy" decoding="async" alt="Grunge torn paper collage">
+          <figcaption><span>Torn paper</span><b>02</b></figcaption>
+          <span class="shot-zoom" aria-hidden="true">⤢</span>
+        </figure>
+        <figure class="shot" data-full="assets/gallery-3.svg" data-caption="TARGET · 03" tabindex="0" role="button" aria-label="Open TARGET image">
+          <img src="assets/gallery-3.svg" loading="lazy" decoding="async" alt="Grunge target collage">
+          <figcaption><span>Target</span><b>03</b></figcaption>
+          <span class="shot-zoom" aria-hidden="true">⤢</span>
+        </figure>
+        <figure class="shot" data-full="assets/gallery-4.svg" data-caption="GLITCH · 04" tabindex="0" role="button" aria-label="Open GLITCH image">
+          <img src="assets/gallery-4.svg" loading="lazy" decoding="async" alt="Grunge glitch collage">
+          <figcaption><span>Glitch</span><b>04</b></figcaption>
+          <span class="shot-zoom" aria-hidden="true">⤢</span>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head"><h2>05 / Find me</h2><span class="section-tag">Contact</span></div>
       <nav class="links">
         <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://discord.com/users/1360925264669966338" target="_blank" rel="noopener">Discord ↗</a>
@@ -79,6 +158,15 @@
     </footer>
   </article>
 </main>
+
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-backdrop" data-close></div>
+  <figure class="lb-panel" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lb-close" id="lbClose" aria-label="Close viewer">×</button>
+    <div class="lb-frame"><img id="lbImg" src="" alt=""></div>
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
 
 <script src="script.js"></script>
 </body>
