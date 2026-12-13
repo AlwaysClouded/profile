@@ -125,13 +125,11 @@
     const activities = Array.isArray(d.activities) ? d.activities : [];
     const custom = activities.find((a) => a.type === 4 || a.id === 'custom');
 
-    // Custom status goes in the "Currently" panel
     if (custom && (custom.state || (custom.emoji && custom.emoji.name))) {
       const emoji = custom.emoji && custom.emoji.name ? custom.emoji.name + ' ' : '';
       $('customStatus').textContent = emoji + (custom.state || '');
     }
 
-    // Platforms
     const plats = [];
     if (d.active_on_discord_desktop) plats.push('Desktop');
     if (d.active_on_discord_web) plats.push('Web');
@@ -140,15 +138,12 @@
       ? `Active on Discord · ${plats.join(' · ')}`
       : 'Creator · Explorer · Always building something new.';
 
-    // Spotify
     if (d.listening_to_spotify && d.spotify) box.append(renderSpotify(d.spotify));
 
-    // Other activities (skip custom status + spotify duplicate)
     activities
       .filter((a) => a.type !== 4 && a.id !== 'custom' && !(d.listening_to_spotify && a.name === 'Spotify'))
       .forEach((a) => box.append(renderActivity(a)));
 
-    // Platform chips
     const chips = el('div', { class: 'p-meta' }, [
       el('span', { class: 'chip' + (d.active_on_discord_desktop ? ' on' : ''), text: 'Desktop' }),
       el('span', { class: 'chip' + (d.active_on_discord_web ? ' on' : ''), text: 'Web' }),
@@ -197,7 +192,7 @@
       for (let i = 0; i < img.data.length; i += 4) {
         const v = Math.random() * 255;
         img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
-        img.data[i + 3] = 70;
+        img.data[i + 3] = 90;
       }
       ctx.putImageData(img, 0, 0);
     };
@@ -260,14 +255,89 @@
     items.forEach((i) => io.observe(i));
   }
 
-  // Slow star drift on scroll
+  // Slow star + cover drift on scroll
   function initParallax() {
     if (reduceMotion) return;
     const stars = document.querySelectorAll('.star');
+    const coverArt = document.querySelector('.cover-art');
     addEventListener('scroll', () => {
       const y = scrollY;
       stars.forEach((s, i) => { s.style.translate = `0 ${(y * (0.04 + i * 0.02)).toFixed(1)}px`; });
+      if (coverArt && y < 600) coverArt.style.transform = `scale(1.08) translateY(${(y * 0.05).toFixed(1)}px)`;
     }, { passive: true });
+  }
+
+  // Drifting red embers
+  function initEmbers() {
+    if (reduceMotion) return;
+    const box = $('embers');
+    const count = window.innerWidth < 650 ? 8 : 16;
+    for (let i = 0; i < count; i++) {
+      const e = document.createElement('i');
+      e.className = 'ember';
+      const size = 2 + Math.random() * 3;
+      e.style.left = Math.random() * 100 + '%';
+      e.style.width = e.style.height = size + 'px';
+      e.style.setProperty('--drift', (Math.random() * 120 - 60).toFixed(0) + 'px');
+      e.style.animationDuration = (9 + Math.random() * 12).toFixed(1) + 's';
+      e.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+      e.style.opacity = (0.3 + Math.random() * 0.5).toFixed(2);
+      box.append(e);
+    }
+  }
+
+  // Top scroll progress bar
+  function initProgress() {
+    const bar = $('progressBar');
+    const update = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (scrollY / max) * 100)) : 0;
+      bar.style.width = pct + '%';
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
+  // Gallery lightbox overlay
+  function initLightbox() {
+    const lb = $('lightbox');
+    const img = $('lbImg');
+    const cap = $('lbCap');
+    const closeBtn = $('lbClose');
+    if (!lb) return;
+    let lastFocus = null;
+    let hideTimer = null;
+
+    const open = (shot) => {
+      lastFocus = document.activeElement;
+      clearTimeout(hideTimer);
+      img.src = shot.dataset.full;
+      img.alt = shot.querySelector('img') ? shot.querySelector('img').alt : '';
+      cap.textContent = shot.dataset.caption || '';
+      lb.hidden = false;
+      document.body.classList.add('lb-lock');
+      requestAnimationFrame(() => lb.classList.add('open'));
+      closeBtn.focus();
+    };
+    const close = () => {
+      lb.classList.remove('open');
+      document.body.classList.remove('lb-lock');
+      const done = () => { lb.hidden = true; img.removeAttribute('src'); };
+      if (reduceMotion) done();
+      else hideTimer = setTimeout(done, 280);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+
+    document.querySelectorAll('.shot').forEach((shot) => {
+      shot.addEventListener('click', () => open(shot));
+      shot.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(shot); }
+      });
+    });
+    closeBtn.addEventListener('click', close);
+    lb.querySelector('[data-close]').addEventListener('click', close);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) close(); });
   }
 
   /* ---------- boot ---------- */
@@ -276,6 +346,9 @@
   initGlitch();
   initReveal();
   initParallax();
+  initEmbers();
+  initProgress();
+  initLightbox();
   loadPresence();
   setInterval(loadPresence, POLL_MS);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadPresence(); });
