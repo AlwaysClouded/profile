@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0506">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Clouded — a grunge red, white and black personal profile.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Clouded · Profile">
+<meta property="og:description" content="A grunge red, white and black personal profile.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Clouded · Profile</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="grain" aria-hidden="true"></canvas>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="embers" id="embers" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="sweep" aria-hidden="true"></div>
+<div class="glitch-overlay" id="glitchOverlay" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+<div class="stars" aria-hidden="true">
+  <i class="star"></i><i class="star"></i><i class="star"></i>
+  <i class="star"></i><i class="star"></i><i class="star"></i>
+</div>
+
+<main class="wrap">
+  <div class="cover">
+    <img class="cover-art" src="assets/cover.jpg" alt="" aria-hidden="true">
+    <div class="tape tape-a" aria-hidden="true"></div>
+    <div class="tape tape-b" aria-hidden="true"></div>
+    <img class="cover-stamp" src="assets/stamp.svg" alt="" aria-hidden="true">
+    <div class="cover-label">Independent profile · Est. 2026</div>
+    <div class="cover-scan" aria-hidden="true"></div>
+  </div>
+
+  <article class="profile">
+    <span class="profile-edge" aria-hidden="true"></span>
+    <img class="profile-stamp" src="assets/stamp.svg" alt="" aria-hidden="true">
+
+    <header class="top">
+      <div class="avatar-wrap">
+        <span class="avatar-tape" aria-hidden="true"></span>
+        <div class="avatar" id="avatar">CL</div>
+        <span class="dot" id="statusDot" data-status="offline" title="offline"></span>
+      </div>
+      <div class="identity">
+        <div class="id-topline"><span>FILE // 2009-26</span><span class="id-live">● signal</span></div>
+        <h1 id="displayName" class="glitch" data-text="Clouded">Clouded</h1>
+        <div class="handle" id="handle">@alwaysclouded</div>
+      </div>
+      <div class="status" id="statusPill" data-status="offline">Connecting</div>
+    </header>
+
+    <div class="rule" aria-hidden="true"></div>
+
+    <section class="intro reveal">
+      <div class="intro-main">
+        <div class="eyebrow">01 / About me</div>
+        <p class="bio">Hey! I'm a young developer and the founder of <strong>Silver Dynamic Studios (SDS)</strong>. I'm passionate about technology, programming, and creating projects that bring ideas to life. I enjoy working on websites, Android applications, and experimental game development, while constantly learning new skills and exploring new possibilities.</p>
+        <p class="bio">Outside of development, I'm interested in gaming, music, motorcycles, and creative projects. I value independence, creativity, and building something meaningful. My ultimate goal is to turn my ideas into something bigger and create a name that people recognize.</p>
+        <div class="redact-row" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="intro-tags">
+          <span class="tag">Young Developer</span><span class="tag">Sponsor</span><span class="tag">SDS</span>
+        </div>
+      </div>
+      <figure class="polaroid">
+        <span class="tape tape-c" aria-hidden="true"></span>
+        <img src="assets/art-portrait.jpg" loading="lazy" decoding="async" alt="Black, white and red grunge portrait with a red star">
+        <figcaption>SUBJECT 01 · 2009</figcaption>
+      </figure>
+    </section>
+
+    <aside class="side-note reveal">
+      <div class="eyebrow">Currently</div>
+      <strong id="customStatus">Making things happen.</strong>
+      <span id="platforms">Creator · Always building something new.</span>
+    </aside>
+
+    <section class="section reveal">
+      <div class="section-head"><h2>02 / Live presence</h2><span class="section-tag">Live feed</span></div>
+      <div class="presence" id="presence" aria-live="polite">
+        <div class="p-empty">Tuning in to Discord…</div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head"><h2>03 / Interests</h2><span class="section-tag">Signals</span></div>
+      <div class="cards">
+        <article class="tile">
+          <div class="tile-art"><img class="tile-img" loading="lazy" decoding="async" src="assets/tile-creative.jpg" alt="Grunge portrait crop, hair and face"></div>
+          <div class="tile-body">
+            <div class="symbol">✦</div>
+            <b>Creative work</b>
+            <small>Design, ideas, and making things.</small>
+          </div>
+        </article>
+        <article class="tile">
+          <div class="tile-art"><img class="tile-img" loading="lazy" decoding="async" src="assets/tile-tech.jpg" alt="Grunge portrait crop, hand"></div>
+          <div class="tile-body">
+            <div class="symbol">★</div>
+            <b>Technology</b>
+            <small>Apps, games, and digital projects.</small>
+          </div>
+        </article>
+        <article class="tile">
+          <div class="tile-art"><img class="tile-img" loading="lazy" decoding="async" src="assets/tile-anime.jpg" alt="Grunge portrait crop, red star"></div>
+          <div class="tile-body">
+            <div class="symbol">✧</div>
+            <b>Anime &amp; art</b>
+            <small>Anime, music, and drawing.</small>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head"><h2>04 / Archive</h2><span class="section-tag">Silver Dynamic Studios</span></div>
+      <div class="gallery">
+        <figure class="shot shot-sds" id="sdsShot" data-sds tabindex="0" role="button" aria-label="Open the Silver Dynamic Studios profile">
+          <img src="assets/sds-card.jpg" loading="lazy" decoding="async" alt="Black and white grunge portrait for Silver Dynamic Studios">
+          <figcaption><span>Silver Dynamic Studios</span><b>SDS</b></figcaption>
+          <span class="shot-zoom" aria-hidden="true">→</span>
+          <span class="shot-badge" aria-hidden="true">Enter SDS</span>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head"><h2>05 / Find me</h2><span class="section-tag">Contact</span></div>
+      <nav class="links">
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://discord.com/users/1360925264669966338" target="_blank" rel="noopener">Discord ↗</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+      </nav>
+    </section>
+
+    <footer>
+      <span>✦ Clouded / Personal profile</span>
+      <span id="lastSync">Made to stand out · 2026</span>
+    </footer>
+  </article>
+</main>
+
+<section class="sds-view" id="sdsView" hidden aria-hidden="true">
+  <div class="sds-noise" aria-hidden="true"></div>
+  <div class="sds-inner">
+    <header class="sds-bar">
+      <button class="sds-back" id="sdsBack" type="button"><span aria-hidden="true">←</span> Back to profile</button>
+      <span class="sds-badge">SDS // Founder file</span>
+    </header>
+
+    <div class="sds-hero">
+      <figure class="sds-art">
+        <span class="sds-art-tape" aria-hidden="true"></span>
+        <img src="assets/sds-portrait.jpg" alt="Black and white grunge portrait for Silver Dynamic Studios">
+      </figure>
+      <div class="sds-copy">
+        <div class="sds-eyebrow">Independent studio</div>
+        <h2 class="sds-name glitch" data-text="Silver Dynamic Studios">Silver Dynamic Studios</h2>
+        <div class="sds-handle">SDS · Founded &amp; owned by <span id="sdsFounder">Clouded</span></div>
+        <p class="sds-bio">Silver Dynamic Studios is an independent development studio built on one idea: turn ideas into real projects people can use. We make websites, Android applications, and experimental games, and we keep learning with every build.</p>
+        <div class="sds-stats">
+          <div><b>Founder</b><span>&amp; Owner</span></div>
+          <div><b>03</b><span>Disciplines</span></div>
+          <div><b>Active</b><span>Status</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sds-section-head"><h3>What we build</h3></div>
+    <div class="sds-grid">
+      <article class="sds-panel"><div class="sds-panel-tag">01 / Websites</div><p>Clean, fast, hand-built websites with a strong identity instead of a template look.</p></article>
+      <article class="sds-panel"><div class="sds-panel-tag">02 / Android apps</div><p>Mobile applications designed and developed from first sketch to working build.</p></article>
+      <article class="sds-panel"><div class="sds-panel-tag">03 / Experimental games</div><p>Game prototypes and strange ideas, made to test what is possible.</p></article>
+    </div>
+
+    <div class="sds-split">
+      <article class="sds-panel sds-wide">
+        <div class="sds-panel-tag">Mission</div>
+        <p>To turn ideas into something bigger and build a name people recognize. SDS stands for independence, creativity, and making things that mean something.</p>
+      </article>
+      <article class="sds-panel sds-wide">
+        <div class="sds-panel-tag">The founder</div>
+        <p><strong id="sdsFounder2">Clouded</strong> is the founder and owner of SDS: a young developer working across web, Android and game development, learning new skills with every project.</p>
+        <div class="sds-tags"><span>Technology</span><span>Programming</span><span>Gaming</span><span>Music</span><span>Motorcycles</span></div>
+      </article>
+    </div>
+
+    <nav class="sds-links">
+      <a href="https://discord.com/users/1360925264669966338" target="_blank" rel="noopener">Contact on Discord ↗</a>
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="sds-return" id="sdsBack2" type="button">← Return</button>
+    </nav>
+
+    <footer class="sds-foot">
+      <span>© Silver Dynamic Studios</span>
+      <span>Founded and owned by <span id="sdsFounder3">Clouded</span></span>
+    </footer>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
