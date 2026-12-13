@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090607">
+<title>Chrima Tree · Profile</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="grain" aria-hidden="true"></canvas>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i></div>
+
+<main class="wrap">
+  <div class="cover">
+    <div class="tape tape-a" aria-hidden="true"></div>
+    <div class="tape tape-b" aria-hidden="true"></div>
+    <div class="cover-label">Independent profile · Est. 20XX</div>
+  </div>
+
+  <article class="profile">
+    <header class="top">
+      <div class="avatar-wrap">
+        <div class="avatar" id="avatar">CT</div>
+        <span class="dot" id="statusDot" data-status="offline" title="offline"></span>
+      </div>
+      <div class="identity">
+        <h1 id="displayName" class="glitch" data-text="Chrima Tree">Chrima Tree</h1>
+        <div class="handle" id="handle">@alwaystrey</div>
+      </div>
+      <div class="status" id="statusPill" data-status="offline">Connecting</div>
+    </header>
+
+    <div class="rule"></div>
+
+    <section class="intro reveal">
+      <div>
+        <div class="eyebrow">01 / About me</div>
+        <p class="bio">A short introduction goes here. Say what you're into, what you create, or whatever you want people to know. Keep it personal and make it yours.</p>
+      </div>
+      <aside class="side-note">
+        <div class="eyebrow">Currently</div>
+        <strong id="customStatus">Making things happen.</strong>
+        <span id="platforms">Creator · Explorer · Always building something new.</span>
+      </aside>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head"><h2>02 / Live presence</h2></div>
+      <div class="presence" id="presence" aria-live="polite">
+        <div class="p-empty">Tuning in to Discord…</div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head"><h2>03 / Interests</h2></div>
+      <div class="cards">
+        <div class="tile"><div class="symbol">✦</div><b>Creative work</b><small>Design, ideas, and making things.</small></div>
+        <div class="tile"><div class="symbol">★</div><b>Technology</b><small>Apps, games, and digital projects.</small></div>
+        <div class="tile"><div class="symbol">✧</div><b>Everything else</b><small>Add your own interests here.</small></div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="section-head"><h2>04 / Find me</h2></div>
+      <nav class="links">
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://discord.com/users/1360925264669966338" target="_blank" rel="noopener">Discord ↗</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+      </nav>
+    </section>
+
+    <footer>
+      <span>✦ Chrima Tree / Personal profile</span>
+      <span id="lastSync">Made to stand out · 20XX</span>
+    </footer>
+  </article>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
